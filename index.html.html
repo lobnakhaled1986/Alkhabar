@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حزمة التدريبات اللغوية: الوقت والجِدِّيَّة والعلم</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2150; --bg:#fbf6ea; --teal:#0fa39a; --sun:#f7b529; --coral:#ff6a4d;
+  --violet:#6c4cf0; --sky:#2e9be8; --ok:#14a36b; --bad:#e5484d; --muted:#5a5f86;
+  --display:"Amiri",serif; --body:"Cairo",Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.9;font-size:17px}
+button{font-family:var(--body)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+
+/* Hero */
+.hero{background:var(--ink);color:#fff;padding:44px 20px 48px;position:relative;overflow:hidden;text-align:center}
+.hero h1{font-family:var(--display);font-size:46px;margin:0 auto 6px;max-width:720px;font-weight:700;text-wrap:balance;position:relative;z-index:2}
+.hero p{margin:0 auto;max-width:640px;opacity:.9;position:relative;z-index:2}
+.geo{position:absolute;pointer-events:none}
+.g1{width:110px;height:110px;border-radius:50%;background:var(--sun);top:-40px;right:-30px;z-index:0}
+.g2{width:80px;height:80px;border-radius:50%;background:var(--teal);bottom:-30px;left:-20px;z-index:0}
+.g4{width:0;height:0;border-left:40px solid transparent;border-right:40px solid transparent;border-bottom:68px solid var(--violet);bottom:-10px;right:24px;z-index:0}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 6px 18px rgba(29,33,80,.1)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.pill{background:var(--ink);color:#fff;border-radius:99px;padding:6px 16px;font-weight:700;font-size:15px}
+.soundbtn{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;padding:6px 16px;font-weight:700;cursor:pointer;font-size:15px}
+.soundbtn[aria-pressed="false"]{background:#f1ece0}
+.progress{height:10px;background:#eee6d6;border-radius:99px;overflow:hidden;margin:0 16px 10px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--sky));transition:width .6s ease}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;padding:6px 14px;border-radius:99px;background:#f3efe4;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.nav a:hover{background:var(--teal);color:#fff}
+
+main{max-width:980px;margin:28px auto 40px;padding:0 16px;position:relative}
+
+/* Cards */
+.card{scroll-margin-top:200px;background:#fff;border-radius:24px;padding:26px 24px;margin:0 0 22px;box-shadow:0 10px 30px rgba(29,33,80,.08);border-top:8px solid var(--c,var(--teal));opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.card.in{opacity:1;transform:none}
+.card h2{margin:0 0 4px;font-size:24px;display:flex;align-items:center;gap:12px;text-wrap:balance}
+.badge{width:42px;height:42px;border-radius:13px;background:var(--c,var(--teal));color:#fff;display:inline-grid;place-items:center;font-weight:900;flex:0 0 auto;font-size:18px}
+.hint{margin:0 0 18px;color:var(--muted)}
+
+/* Passage */
+.part-label{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:2px 14px;font-size:14px;font-weight:700;margin:0 0 10px}
+.passage{font-family:var(--display);font-size:30px;line-height:2.5;background:#fffdf7;border:2px dashed #eadfc7;border-radius:18px;padding:18px 22px;margin:0 0 16px;text-align:right}
+.kh{border-radius:8px;padding:0 4px;cursor:pointer;transition:filter .2s;display:inline}
+.kh:hover{filter:brightness(.92)}
+.kh.m{background:#d9f3ef;border-bottom:3px solid var(--teal)}
+.kh.f{background:#ffe0d9;border-bottom:3px solid var(--coral)}
+.kh.i{background:#e6e0ff;border-bottom:3px solid var(--violet)}
+.kh.s{background:#fff0c7;border-bottom:3px solid var(--sun)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;font-weight:700;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:16px;border-radius:5px;display:inline-block}
+.khinfo{min-height:48px;background:#f3f7ff;border-radius:14px;padding:10px 16px;font-weight:700;color:var(--ink)}
+
+/* Rule */
+.rule-title{font-size:20px;font-weight:900;margin:22px 0 10px}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.rule-card{border-radius:18px;padding:16px;color:#fff;background:var(--c)}
+.rule-card.sun{color:var(--ink)}
+.rule-card h4{margin:0 0 6px;font-size:19px}
+.rule-card p{margin:0;font-size:15px}
+.rule-card .ex{font-family:var(--display);font-size:22px;background:rgba(255,255,255,.22);border-radius:10px;padding:4px 12px;margin-top:10px;display:block}
+.rule-card.sun .ex{background:rgba(29,33,80,.1)}
+.source{margin-top:14px;font-size:14px;color:var(--muted)}
+
+/* Questions */
+.q{background:#fbfaff;border:2px solid #ece8fb;border-radius:18px;padding:16px;margin-bottom:14px}
+.q.shake,.zone.shake{animation:shake .45s}
+.qt{font-family:var(--display);font-size:24px;margin:0 0 12px;line-height:2.1}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--body);font-size:14px;margin-left:8px;vertical-align:middle}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.opt{font-family:var(--display);font-size:22px;border:2px solid #d9d4f5;background:#fff;border-radius:14px;padding:10px 14px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;color:var(--ink)}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--violet);box-shadow:0 6px 14px rgba(108,76,240,.15)}
+.opt.ok{background:#d8f6e6;border-color:var(--ok);color:#0b5c3f}
+.opt.bad{background:#ffe1df;border-color:var(--bad);color:#8a1d1d}
+.opt:disabled{cursor:default}
+.exp{margin-top:10px;font-size:15px;border-radius:12px}
+.exp.show{padding:10px 14px}
+.exp.good{background:#e6f8ee;color:#0b5c3f}
+.exp.bad{background:#ffecea;color:#8a1d1d}
+
+/* Matching */
+.subtitle{font-weight:900;margin:20px 0 10px;font-size:18px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col{display:flex;flex-direction:column;gap:10px}
+.mbtn{font-family:var(--display);font-size:22px;padding:12px;border-radius:14px;border:2px solid #cfe9e6;background:#f2fbfa;cursor:pointer;transition:transform .2s,background .2s;color:var(--ink)}
+.mbtn:hover:not(:disabled){transform:translateY(-1px)}
+.mbtn.sel{background:var(--sky);border-color:var(--sky);color:#fff;transform:scale(1.03)}
+.mbtn.matched{background:var(--ok);border-color:var(--ok);color:#fff}
+.mbtn.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .45s}
+.mbtn:disabled{cursor:default}
+
+/* Drag */
+.bank{display:flex;flex-wrap:wrap;gap:12px;background:#fff7e0;border-radius:18px;padding:14px;min-height:76px;margin-bottom:16px}
+.chip{font-family:var(--display);font-size:22px;padding:8px 18px;border-radius:99px;border:none;background:var(--sun);color:var(--ink);cursor:grab;touch-action:none;user-select:none;box-shadow:0 4px 0 #d99a12;transition:transform .15s}
+.chip:hover{transform:translateY(-2px)}
+.chip.sel{outline:3px solid var(--violet);outline-offset:2px}
+.chip.placed{background:#d8f6e6;color:#0b5c3f;box-shadow:none;cursor:default;opacity:1}
+.chip.ghost{position:fixed;pointer-events:none;transform:translate(-50%,-50%) rotate(-4deg);z-index:999;box-shadow:0 14px 28px rgba(0,0,0,.25);cursor:grabbing}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.zone{border-radius:18px;padding:12px;min-height:130px;background:var(--c);color:#fff;transition:transform .2s}
+.zone.hot{transform:scale(1.02);outline:3px dashed #fff;outline-offset:-8px}
+.zone h4{margin:0 0 8px;font-size:17px}
+.zone .drop{display:flex;flex-wrap:wrap;gap:8px;min-height:50px}
+
+/* Order */
+.ord{display:flex;align-items:center;gap:12px;background:#f7f9ff;border-radius:16px;padding:12px 14px;margin-bottom:10px;border-right:6px solid var(--c)}
+.ord .n{width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;flex:0 0 auto}
+.ord .t{flex:1;font-family:var(--display);font-size:23px;line-height:2}
+.mv{display:flex;flex-direction:column;gap:4px}
+.mv button{width:40px;height:30px;border:none;border-radius:9px;background:var(--ink);color:#fff;cursor:pointer;font-size:16px}
+.mv button:disabled{opacity:.3;cursor:default}
+.hintbox{display:none;margin-top:10px;background:#fff4d6;border-radius:14px;padding:10px 14px;font-weight:700;color:var(--ink);line-height:2}
+.hintbox.show{display:block}
+
+/* Build */
+.hintlabel{display:inline-block;background:#efeaff;color:#4a2fc4;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700;margin-bottom:10px}
+.line{min-height:66px;border:2px dashed #b9b2e8;border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;background:#faf9ff;margin-bottom:12px;align-items:center}
+.bankrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tok{font-family:var(--display);font-size:22px;padding:6px 14px;border-radius:12px;border:2px solid var(--violet);background:#fff;cursor:pointer;color:var(--ink);transition:transform .15s}
+.tok:hover:not(:disabled){transform:translateY(-2px)}
+.tok:disabled{opacity:.25;cursor:default}
+.line .tok{background:var(--violet);color:#fff}
+
+/* Buttons & feedback */
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{border:none;border-radius:14px;padding:11px 22px;font-weight:900;cursor:pointer;background:var(--ink);color:#fff;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(29,33,80,.2)}
+.btn.alt{background:#f1ece0;color:var(--ink)}
+.fb{margin-top:12px;font-weight:700;min-height:26px}
+.fb.good{color:#0b7a50}
+.fb.bad{color:#b42318}
+
+/* Finish */
+.finish{display:none;text-align:center;background:var(--ink);color:#fff;border-radius:24px;padding:30px 20px;margin-top:10px;border-top:8px solid var(--sun)}
+.finish.show{display:block;animation:pop .6s ease}
+.finish h2{font-family:var(--display);font-size:34px;margin:0 0 8px}
+.finish p{margin:0 0 16px;opacity:.92}
+
+/* Confetti */
+.confetti{position:fixed;z-index:999;pointer-events:none;border-radius:2px}
+
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+
+@media (max-width:640px){
+  .passage{font-size:26px}
+  .hero h1{font-size:34px}
+  .card{padding:20px 16px}
+  .match{gap:10px}
+  .mbtn{font-size:19px;padding:10px 8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .card{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="geo g1"></div><div class="geo g2"></div><div class="geo g4"></div>
+  <h1>حزمةُ التدريباتِ اللغويّةِ</h1>
+  <p>الوقتُ والجِدِّيَّةُ والعلمُ: قصّةٌ قصيرةٌ وخُطبةٌ وتمارينُ تفاعليّةٌ في أنواعِ الخبرِ</p>
+</header>
+
+<div class="topbar">
+  <div class="toprow">
+    <div class="pill" id="scorePill">النقاط: ٠ / ٠</div>
+    <button class="soundbtn" id="soundBtn" aria-pressed="true">الصوتُ: تشغيلٌ</button>
+  </div>
+  <div class="progress"><span id="bar"></span></div>
+  <nav class="nav">
+    <a href="#s-text">النصُّ والقاعدةُ</a>
+    <a href="#s-choose">اختر</a>
+    <a href="#s-parse">أعرِبْ</a>
+    <a href="#s-correct">صحِّحْ</a>
+    <a href="#s-match">صِلْ</a>
+    <a href="#s-drag">اسحبْ وأفلِتْ</a>
+    <a href="#s-order">رتِّبِ الجملَ</a>
+    <a href="#s-build">كوِّنْ جملًا</a>
+    <a href="#s-read">الفهمُ القرائيُّ</a>
+    <a href="#s-vocab">المفرداتُ والتضادُّ</a>
+    <a href="#s-skills">المهاراتُ اللغويّةُ</a>
+    <a href="#s-apply">تطبيقٌ على أنواعِ الخبرِ</a>
+  </nav>
+</div>
+
+<main>
+
+  <!-- 1. النص والقاعدة -->
+  <section class="card" id="s-text" style="--c:var(--teal)">
+    <h2><span class="badge">١</span>النصُّ والقاعدةُ</h2>
+    <p class="hint">اقرأِ الحلقاتِ الثلاثَ ثمّ الخُطبةَ بتأنٍّ، واضغطْ على أيِّ كلمةٍ ملوّنةٍ لتعرفَ نوعَ خبرِها.</p>
+
+    <div class="legend">
+      <span><i style="background:var(--teal)"></i>خبرٌ مفردٌ</span>
+      <span><i style="background:var(--coral)"></i>خبرٌ جملةٌ فعليّةٌ</span>
+      <span><i style="background:var(--violet)"></i>خبرٌ جملةٌ اسميّةٌ</span>
+      <span><i style="background:var(--sun)"></i>خبرٌ شبهُ جملةٍ</span>
+    </div>
+
+    <span class="part-label">الحَلقَةُ الأُولى: وَلَدٌ لا يُحِبُّ العِلمَ</span>
+    <p class="passage">
+      في قَريَةٍ صَغيرَةٍ عاشَ وَلَدٌ اسمُهُ يوسُفُ.
+      يوسُفُ <span class="kh f" data-t="خَبَرٌ جُملَةٌ فِعلِيَّةٌ: «لا يَهتَمُّ بِالعِلمِ»">لا يَهتَمُّ بِالعِلمِ</span>، يَلعَبُ طَوالَ الوَقتِ، وَلا يَفتَحُ كِتابًا.
+      فَقالَ لَهُ أَبوهُ: الوَقتُ <span class="kh m" data-t="خَبَرٌ مُفرَدٌ: «ثَمينٌ»">ثَمينٌ</span>، فَلا تُضَيِّعْهُ!
+      فَضَحِكَ يوسُفُ وَلَم يُبالِ.
+    </p>
+
+    <span class="part-label">الحَلقَةُ الثّانِيَةُ: الخُطبَةُ</span>
+    <p class="passage">
+      ذاتَ يَومٍ سَمِعَ يوسُفُ خُطبَةً في المَسجِدِ عَنْ أَهَمِّيَّةِ الوَقتِ.
+      تَحَدَّثَ الخَطيبُ عَنِ الصَّحابَةِ، وَقالَ: الصَّحابَةُ <span class="kh f" data-t="خَبَرٌ جُملَةٌ فِعلِيَّةٌ: «يَستَغِلّونَ أَوقاتَهُمْ»">يَستَغِلّونَ أَوقاتَهُمْ</span>، وَيَعرِفونَ قيمَةَ كُلِّ دَقيقَةٍ.
+      فَأَثَّرَتِ الخُطبَةُ في قَلبِهِ.
+    </p>
+
+    <span class="part-label">الحَلقَةُ الثّالِثَةُ: التَّغيِيرُ</span>
+    <p class="passage">
+      فَتَغَيَّرَتِ اهتِماماتُ يوسُفَ، وَتَرَكَ اللَّعِبَ الكَثيرَ.
+      وَحَفِظَ القُرآنَ الكَريمَ، وَرَتَّبَ وَقتَهُ بِعِنايَةٍ.
+      وَبَعدَ سَنَواتٍ أَصبَحَ شابًّا نَاجِحًا في عَمَلِهِ.
+    </p>
+
+    <span class="part-label">الجُزءُ الرّابِعُ: خُطبَةٌ قَصيرَةٌ</span>
+    <p class="passage">
+      أَيُّهَا الطُّلّابُ، إِنَّ الوَقتَ رَأسُ المالِ، فَكُلُّ دَقِيقَةٍ <span class="kh f" data-t="خَبَرٌ جُملَةٌ فِعلِيَّةٌ: «تُعِينُ عَلَى الإِنجازِ»">تُعِينُ عَلَى الإِنجازِ</span>.
+      وَقَد رَأَيتُمْ يوسُفَ حينَ عَرَفَ قيمَةَ وَقتِهِ، فَتَغَيَّرَ وَنَجَحَ.
+      فَالإِنسانُ النّاجِحُ <span class="kh f" data-t="خَبَرٌ جُملَةٌ فِعلِيَّةٌ: «يَعرِفُ قِيمَةَ ساعاتِهِ»">يَعرِفُ قِيمَةَ ساعاتِهِ</span>، وَالنَّجاحُ <span class="kh s" data-t="خَبَرٌ شِبهُ جُملَةٍ: «بِالجِدِّيَّةِ وَالصَّبرِ»">بِالجِدِّيَّةِ وَالصَّبرِ</span>.
+      وَالعَمَلُ <span class="kh m" data-t="خَبَرٌ مُفرَدٌ: «شَرَفٌ»">شَرَفٌ</span>، وَالمُتَعَلِّمُ <span class="kh i" data-t="خَبَرٌ جُملَةٌ اسمِيَّةٌ: «عَمَلُهُ مُتْقَنٌ»">عَمَلُهُ مُتْقَنٌ</span>.
+      أَمَّا العِلمُ فَـ<span class="kh m" data-t="خَبَرٌ مُفرَدٌ: «نُورٌ»">نُورٌ</span>، فَالمُتَعَلِّمُ الحَقِيقِيُّ <span class="kh f" data-t="خَبَرٌ جُملَةٌ فِعلِيَّةٌ: «لا يَتَوَقَّفُ عَنِ التَّعَلُّمِ»">لا يَتَوَقَّفُ عَنِ التَّعَلُّمِ</span>.
+      فَاحرِصوا عَلى أَوقاتِكُم، فَالعُمرُ الَّذي يَمضي لا يَعُودُ.
+    </p>
+
+    <div class="khinfo" id="khInfo" aria-live="polite">اضغطْ على كلمةٍ ملوّنةٍ في النصِّ لتظهرَ هنا.</div>
+
+    <h3 class="rule-title">شَرحٌ بَسِيطٌ لِلقَاعِدَةِ</h3>
+    <p style="margin:0 0 12px">الخَبَرُ هُوَ الكَلِمَةُ أَوِ الجُملَةُ التي <strong>تُتِمُّ مَعنَى المُبتَدَأِ</strong> فِي الجُملَةِ الاسمِيَّةِ، وَهُوَ يَأتِي عَلَى ثَلاثَةِ أَنوَاعٍ:</p>
+    <div class="rule-grid">
+      <div class="rule-card" style="--c:var(--teal)">
+        <h4>الخَبَرُ المُفرَدُ</h4>
+        <p>كَلِمَةٌ وَاحِدَةٌ تُتِمُّ المَعنَى.</p>
+        <span class="ex">الوَقتُ كَنزٌ</span>
+      </div>
+      <div class="rule-card" style="--c:var(--coral)">
+        <h4>الخَبَرُ جُملَةٌ</h4>
+        <p>جُملَةٌ فِعلِيَّةٌ أَو اسمِيَّةٌ تَقَعُ خَبَرًا.</p>
+        <span class="ex">العَمَلُ يَبنِي الأَوطَانَ</span>
+        <span class="ex">المُتَعَلِّمُ عَمَلُهُ مُتْقَنٌ</span>
+      </div>
+      <div class="rule-card sun" style="--c:var(--sun)">
+        <h4>الخَبَرُ شِبهُ الجُملَةِ</h4>
+        <p>جَارٌّ وَمَجرُورٌ أَو ظَرفٌ يُتِمُّ المَعنَى.</p>
+        <span class="ex">النَّجَاحُ بِالجِدِّيَّةِ</span>
+      </div>
+    </div>
+    <p class="source">مَصدَرُ المَعلُومَاتِ: كِتَابُ «النَّحوُ الوَاضِحُ فِي قَوَاعِدِ اللُّغَةِ العَرَبِيَّةِ» لِعَلِيٍّ الجَارِمِ وَمُصطَفَى أَمِينَ.</p>
+  </section>
+
+  <!-- 2. اختر -->
+  <section class="card" id="s-choose" style="--c:var(--violet)">
+    <h2><span class="badge">٢</span>اختر</h2>
+    <p class="hint">اختر الإجابةَ الصحيحةَ، وستظهرُ لك الشرحُ بعد كلِّ إجابةٍ.</p>
+    <div id="e-choose"></div>
+  </section>
+
+  <!-- 3. أعرِب -->
+  <section class="card" id="s-parse" style="--c:var(--sky)">
+    <h2><span class="badge">٣</span>أعرِبْ</h2>
+    <p class="hint">اختر الإعرابَ الصحيحَ للكلمةِ المطلوبةِ.</p>
+    <div id="e-parse"></div>
+  </section>
+
+  <!-- 4. صحِّح -->
+  <section class="card" id="s-correct" style="--c:var(--coral)">
+    <h2><span class="badge">٤</span>صحِّحْ</h2>
+    <p class="hint">في كلِّ جملةٍ خطأٌ نحويٌّ، اختر التصحيحَ الصحيحَ.</p>
+    <div id="e-correct"></div>
+  </section>
+
+  <!-- 5. صِل -->
+  <section class="card" id="s-match" style="--c:var(--sun)">
+    <h2><span class="badge">٥</span>صِلْ</h2>
+    <p class="hint">اضغطْ على كلمةٍ من العمودِ الأيمنِ ثمّ على ما يوافقُها في العمودِ الأيسرِ.</p>
+    <p class="subtitle">أ) صِلِ الكلمةَ بضدِّها</p>
+    <div class="match" id="e-match1"></div>
+    <p class="subtitle">ب) صِلِ الكلمةَ بمرادفِها</p>
+    <div class="match" id="e-match2"></div>
+  </section>
+
+  <!-- 6. اسحب وأفلِت -->
+  <section class="card" id="s-drag" style="--c:var(--teal)">
+    <h2><span class="badge">٦</span>اسحبْ وأفلِتْ</h2>
+    <p class="hint">اسحبِ كلَّ عبارةٍ إلى النوعِ المناسبِ لها، أو اضغطْ عليها ثمّ على المربّعِ المناسبِ.</p>
+    <div class="bank" id="dragBank"></div>
+    <div class="zones" id="dragZones"></div>
+    <div class="fb" id="dragFb"></div>
+  </section>
+
+  <!-- 7. رتِّب الجمل -->
+  <section class="card" id="s-order" style="--c:var(--violet)">
+    <h2><span class="badge">٧</span>رتِّبِ الجملَ</h2>
+    <p class="hint">رتِّبِ الجملَ لتكوّنَ قصّةً مترابطةً، باستخدامِ السهمينِ.</p>
+    <div id="orderList"></div>
+    <div class="ctrl">
+      <button class="btn" id="orderCheck">تحقَّقْ من الترتيبِ</button>
+      <button class="btn alt" id="orderHint">لمحةٌ</button>
+      <button class="btn alt" id="orderReset">إعادةُ الخلطِ</button>
+    </div>
+    <div class="fb" id="orderFb"></div>
+    <div class="hintbox" id="orderHintBox"></div>
+  </section>
+
+  <!-- 8. كوِّن جملًا -->
+  <section class="card" id="s-build" style="--c:var(--coral)">
+    <h2><span class="badge">٨</span>كوِّنْ جملًا</h2>
+    <p class="hint">اضغطْ على الكلماتِ بالترتيبِ الصحيحِ لتكوينِ الجملةِ، واضغطْ على الكلمةِ في المربّعِ لإرجاعِها.</p>
+    <div id="buildList"></div>
+  </section>
+
+  <!-- 9. الفهم القرائي -->
+  <section class="card" id="s-read" style="--c:var(--sky)">
+    <h2><span class="badge">٩</span>الفهمُ القرائيُّ</h2>
+    <p class="hint">أجبْ عن الأسئلةِ اعتمادًا على الحلقاتِ والخُطبةِ.</p>
+    <div id="e-read"></div>
+  </section>
+
+  <!-- 10. المفردات والتضاد -->
+  <section class="card" id="s-vocab" style="--c:var(--sun)">
+    <h2><span class="badge">١٠</span>المفرداتُ والتضادُّ</h2>
+    <p class="hint">تعرّفْ معانيَ الكلماتِ، واختر ضدَّها أو مرادفَها.</p>
+    <div id="e-vocab"></div>
+  </section>
+
+  <!-- 11. المهارات اللغوية -->
+  <section class="card" id="s-skills" style="--c:var(--teal)">
+    <h2><span class="badge">١١</span>المهاراتُ اللغويّةُ</h2>
+    <p class="hint">اختر الكتابةَ الإملائيّةَ الصحيحةَ.</p>
+    <div id="e-skills"></div>
+  </section>
+
+  <!-- 12. تطبيق على أنواع الخبر -->
+  <section class="card" id="s-apply" style="--c:var(--violet)">
+    <h2><span class="badge">١٢</span>تطبيقٌ على أنواعِ الخبرِ</h2>
+    <p class="hint">حدِّدْ نوعَ الخبرِ في كلِّ جملةٍ.</p>
+    <div id="e-apply"></div>
+  </section>
+
+  <div class="finish" id="finish">
+    <h2>أحسنتَ!</h2>
+    <p>أتممتَ حزمةَ التدريباتِ كاملةً. استمرَّ في التعلُّمِ، فالعلمُ نورٌ.</p>
+    <button class="btn" id="restartBtn">ابدأْ من جديدٍ</button>
+  </div>
+
+</main>
+
+<script>
+/* ---------- أدوات عامة ---------- */
+const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const toAr = n => String(n).replace(/\d/g, d => AR[+d]);
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const COLORS = ['#0fa39a','#f7b529','#ff6a4d','#6c4cf0','#2e9be8','#7ed8a4'];
+
+let score = 0, TOTAL = 0, soundOn = true;
+const scorePill = document.getElementById('scorePill');
+const bar = document.getElementById('bar');
+const finishEl = document.getElementById('finish');
+
+function updateScore() {
+  scorePill.textContent = 'النقاط: ' + toAr(score) + ' / ' + toAr(TOTAL);
+  bar.style.width = (TOTAL ? (score / TOTAL) * 100 : 0) + '%';
+}
+function addScore(el) {
+  score = Math.min(score + 1, TOTAL);
+  updateScore();
+  const r = el.getBoundingClientRect();
+  confetti(r.left + r.width / 2, r.top + r.height / 2, 26);
+  if (score === TOTAL) celebrate();
+}
+function celebrate() {
+  sfx('win');
+  setTimeout(() => { confetti(window.innerWidth / 2, 160, 90); }, 200);
+  finishEl.classList.add('show');
+  finishEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+/* ---------- الأصوات (Web Audio) ---------- */
+let audioCtx = null;
+function ac() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function tone(f, d, type, v, t) {
+  const c = ac(), o = c.createOscillator(), g = c.createGain();
+  const s = c.currentTime + t;
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, s);
+  g.gain.exponentialRampToValueAtTime(v, s + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, s + d);
+  o.connect(g).connect(c.destination);
+  o.start(s); o.stop(s + d + 0.05);
+}
+function sfx(name) {
+  if (!soundOn) return;
+  try {
+    if (name === 'ok') { tone(523, .15, 'triangle', .15, 0); tone(659, .15, 'triangle', .15, .12); tone(784, .25, 'triangle', .16, .24); }
+    else if (name === 'bad') { tone(220, .25, 'sawtooth', .07, 0); tone(165, .3, 'sawtooth', .07, .18); }
+    else if (name === 'tick') { tone(880, .05, 'square', .04, 0); }
+    else if (name === 'win') { [523, 659, 784, 1047].forEach((f, i) => tone(f, .3, 'triangle', .16, i * .13)); }
+  } catch (e) {}
+}
+const soundBtn = document.getElementById('soundBtn');
+soundBtn.onclick = () => {
+  soundOn = !soundOn;
+  soundBtn.setAttribute('aria-pressed', String(soundOn));
+  soundBtn.textContent = 'الصوتُ: ' + (soundOn ? 'تشغيلٌ' : 'إيقافٌ');
+  if (soundOn) sfx('tick');
+};
+
+/* ---------- قصاصات الاحتفال ---------- */
+function confetti(x, y, n) {
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('i');
+    p.className = 'confetti';
+    p.style.left = x + 'px';
+    p.style.top = y + 'px';
+    p.style.background = COLORS[i % COLORS.length];
+    p.style.width = (6 + Math.random() * 6) + 'px';
+    p.style.height = (10 + Math.random() * 8) + 'px';
+    document.body.appendChild(p);
+    const dx = (Math.random() - .5) * 260, dy = -(80 + Math.random() * 160), rot = Math.random() * 720 - 360;
+    p.animate([
+      { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+      { transform: `translate(${dx}px,${dy}px) rotate(${rot / 2}deg)`, opacity: 1, offset: .4 },
+      { transform: `translate(${dx * 1.4}px,${dy + 320}px) rotate(${rot}deg)`, opacity: 0 }
+    ], { duration: 1300 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => p.remove();
+  }
+}
+
+/* ---------- الخبر: نقر على الكلمات الملوّنة ---------- */
+document.querySelectorAll('.kh').forEach(k => {
+  k.addEventListener('click', () => {
+    document.getElementById('khInfo').textContent = k.dataset.t;
+    sfx('tick');
+  });
+});
+
+/* ---------- أسئلة الاختيار المتعدد ---------- */
+function renderMCQ(id, items) {
+  const root = document.getElementById(id);
+  items.forEach((it, qi) => {
+    TOTAL += 1;
+    const card = document.createElement('div');
+    card.className = 'q';
+    card.innerHTML = `<p class="qt"><b class="num">${toAr(qi + 1)}</b>${it.q}</p><div class="opts"></div><div class="exp"></div>`;
+    const opts = card.querySelector('.opts');
+    const exp = card.querySelector('.exp');
+    it.o.forEach((txt, oi) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = txt;
+      b.onclick = () => {
+        if (card.dataset.done) return;
+        if (oi === it.a) {
+          card.dataset.done = '1';
+          b.classList.add('ok');
+          opts.querySelectorAll('.opt').forEach(x => x.disabled = true);
+          exp.innerHTML = '<strong>إجابةٌ صحيحةٌ.</strong> ' + it.e;
+          exp.className = 'exp show good';
+          sfx('ok');
+          addScore(b);
+        } else {
+          b.classList.add('bad');
+          b.disabled = true;
+          sfx('bad');
+          card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+          exp.textContent = 'ليستِ الإجابةُ الصحيحةَ، جرِّبْ خيارًا آخرَ.';
+          exp.className = 'exp show bad';
+        }
+      };
+      opts.appendChild(b);
+    });
+    root.appendChild(card);
+  });
+  updateScore();
+}
+
+/* ---------- الوصل ---------- */
+function renderMatch(id, pairs) {
+  const root = document.getElementById(id);
+  const left = document.createElement('div'); left.className = 'col';
+  const right = document.createElement('div'); right.className = 'col';
+  root.append(left, right);
+  TOTAL += pairs.length;
+  let selL = null, done = 0;
+  pairs.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'mbtn'; b.textContent = p[0]; b.dataset.i = i;
+    b.onclick = () => {
+      if (b.disabled) return;
+      left.querySelectorAll('.sel').forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel'); selL = b; sfx('tick');
+    };
+    left.appendChild(b);
+  });
+  shuffle(pairs.map((p, i) => ({ t: p[1], i }))).forEach(r => {
+    const b = document.createElement('button');
+    b.className = 'mbtn'; b.textContent = r.t; b.dataset.i = r.i;
+    b.onclick = () => {
+      if (!selL || b.disabled) return;
+      if (selL.dataset.i === b.dataset.i) {
+        selL.classList.remove('sel'); selL.classList.add('matched'); selL.disabled = true;
+        b.classList.add('matched'); b.disabled = true;
+        sfx('ok'); addScore(b);
+        selL = null; done++;
+      } else {
+        sfx('bad');
+        const l = selL; l.classList.remove('sel'); selL = null;
+        b.classList.add('bad');
+        setTimeout(() => b.classList.remove('bad'), 500);
+      }
+    };
+    right.appendChild(b);
+  });
+  updateScore();
+}
+renderMatch('e-match1', [
+  ['ثَمِينٌ','رَخِيصٌ'], ['نافعٌ','ضارٌّ'], ['مُتقِنٌ','مُهمِلٌ'], ['جادٌّ','هازلٌ'], ['سريعٌ','بطيءٌ']
+]);
+renderMatch('e-match2', [
+  ['مُتَقَنٌ','مُحكَمٌ'], ['يُؤخِّرُ','يُبطِئُ'], ['أهدافٌ','غاياتٌ'], ['نورٌ','ضياءٌ']
+]);
+
+/* ---------- السحب والإفلات ---------- */
+const DRAG_ZONES = [
+  { name: 'خبرٌ مفردٌ', c: 'var(--teal)' },
+  { name: 'خبرٌ جملةٌ فعليّةٌ', c: 'var(--coral)' },
+  { name: 'خبرٌ جملةٌ اسميّةٌ', c: 'var(--violet)' },
+  { name: 'خبرٌ شبهُ جملةٍ', c: 'var(--sky)' }
+];
+const DRAG_ITEMS = [
+  { t: 'نَاجِحٌ', c: 0 }, { t: 'ثَمِينٌ', c: 0 },
+  { t: 'لا يَهتَمُّ بِالعِلمِ', c: 1 }, { t: 'تُعِينُ عَلَى الإِنجازِ', c: 1 },
+  { t: 'عَمَلُهُ مُتْقَنٌ', c: 2 },
+  { t: 'فِي عَمَلِهِ', c: 3 }, { t: 'بِالجِدِّيَّةِ وَالصَّبرِ', c: 3 }
+];
+(function renderDrag() {
+  const bank = document.getElementById('dragBank');
+  const zonesEl = document.getElementById('dragZones');
+  const fb = document.getElementById('dragFb');
+  let selected = null, placed = 0;
+  TOTAL += DRAG_ITEMS.length;
+
+  DRAG_ZONES.forEach((z, zi) => {
+    const d = document.createElement('div');
+    d.className = 'zone'; d.dataset.z = zi; d.style.setProperty('--c', z.c);
+    d.innerHTML = `<h4>${z.name}</h4><div class="drop"></div>`;
+    d.addEventListener('click', () => { if (selected) placeChip(selected, d); });
+    zonesEl.appendChild(d);
+  });
+
+  function selectChip(chip) {
+    if (selected) selected.classList.remove('sel');
+    if (selected === chip) { selected = null; return; }
+    selected = chip; chip.classList.add('sel');
+  }
+
+  function placeChip(chip, zone) {
+    if (chip.disabled) return;
+    if (+chip.dataset.c === +zone.dataset.z) {
+      zone.querySelector('.drop').appendChild(chip);
+      chip.disabled = true; chip.classList.add('placed'); chip.classList.remove('sel');
+      if (selected === chip) selected = null;
+      placed++;
+      sfx('ok'); addScore(chip);
+      fb.textContent = 'أحسنتَ، وُضِعتِ العبارةُ في نوعِها الصحيحِ.';
+      fb.className = 'fb good';
+    } else {
+      sfx('bad');
+      zone.classList.remove('shake'); void zone.offsetWidth; zone.classList.add('shake');
+      fb.textContent = 'ليس هذا النوعَ الصحيحَ، تأمّلْ تركيبَ العبارةِ مرةً أخرى.';
+      fb.className = 'fb bad';
+    }
+  }
+
+  shuffle(DRAG_ITEMS).forEach(it => {
+    const chip = document.createElement('button');
+    chip.className = 'chip';
+    chip.textContent = it.t;
+    chip.dataset.c = it.c;
+    let sx = 0, sy = 0, moved = false, ghost = null, active = false;
+
+    chip.addEventListener('pointerdown', e => {
+      if (chip.disabled) return;
+      active = true; moved = false; sx = e.clientX; sy = e.clientY;
+      chip.setPointerCapture(e.pointerId);
+    });
+    chip.addEventListener('pointermove', e => {
+      if (!active) return;
+      if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) > 6) {
+        moved = true;
+        ghost = chip.cloneNode(true);
+        ghost.className = 'chip ghost';
+        document.body.appendChild(ghost);
+      }
+      if (moved && ghost) {
+        ghost.style.left = e.clientX + 'px';
+        ghost.style.top = e.clientY + 'px';
+        const under = document.elementFromPoint(e.clientX, e.clientY);
+        const z = under && under.closest('.zone');
+        zonesEl.querySelectorAll('.zone').forEach(x => x.classList.toggle('hot', x === z));
+      }
+    });
+    const finishDrag = e => {
+      if (!active) return;
+      active = false;
+      zonesEl.querySelectorAll('.zone').forEach(x => x.classList.remove('hot'));
+      if (ghost) { ghost.remove(); ghost = null; }
+      if (moved) {
+        const under = document.elementFromPoint(e.clientX, e.clientY);
+        const z = under && under.closest('.zone');
+        if (z) placeChip(chip, z);
+      } else {
+        selectChip(chip);
+      }
+    };
+    chip.addEventListener('pointerup', finishDrag);
+    chip.addEventListener('pointercancel', () => {
+      active = false;
+      if (ghost) { ghost.remove(); ghost = null; }
+      zonesEl.querySelectorAll('.zone').forEach(x => x.classList.remove('hot'));
+    });
+    bank.appendChild(chip);
+  });
+  updateScore();
+})();
+
+/* ---------- رتِّب الجمل ---------- */
+(function renderOrder() {
+  const SENT = [
+    'كانَ يوسُفُ يَلعَبُ طَوالَ الوَقتِ، وَلا يَهتَمُّ بِالعِلمِ.',
+    'ذاتَ يَومٍ سَمِعَ خُطبَةً عَنْ أَهَمِّيَّةِ الوَقتِ، وَكَيفَ كانَ الصَّحابَةُ يَستَغِلّونَهُ.',
+    'فَتَغَيَّرَتِ اهتِماماتُهُ، وَحَفِظَ القُرآنَ الكَريمَ.',
+    'وَبَعدَ سَنَواتٍ أَصبَحَ شابًّا نَاجِحًا في عَمَلِهِ.'
+  ];
+  const COL = ['var(--teal)','var(--coral)','var(--violet)','var(--sky)'];
+  const list = document.getElementById('orderList');
+  const fb = document.getElementById('orderFb');
+  const hb = document.getElementById('orderHintBox');
+  const HINT = 'لَمحَةٌ: اِبدَأْ بِحالِ يوسُفَ قَبلَ أَنْ يَسمَعَ الخُطبَةَ. وَالجُملَةُ التي تَبدَأُ بِـ«فَتَغَيَّرَتْ» تَأتي بَعدَ سَماعِ الخُطبَةِ، وَالتي تَبدَأُ بِـ«وَبَعدَ سَنَواتٍ» تَأتي في النِّهايَةِ.';
+  const START = [2, 0, 3, 1];
+  let order = START.slice();
+  TOTAL += 1;
+  let solved = false;
+
+  function draw() {
+    list.innerHTML = '';
+    order.forEach((idx, pos) => {
+      const row = document.createElement('div');
+      row.className = 'ord';
+      row.style.setProperty('--c', COL[idx]);
+      row.innerHTML = `<span class="n">${toAr(pos + 1)}</span><span class="t">${SENT[idx]}</span>`;
+      const mv = document.createElement('div');
+      mv.className = 'mv';
+      const up = document.createElement('button'); up.textContent = '↑'; up.setAttribute('aria-label', 'تحريك لأعلى');
+      const dn = document.createElement('button'); dn.textContent = '↓'; dn.setAttribute('aria-label', 'تحريك لأسفل');
+      up.disabled = pos === 0; dn.disabled = pos === order.length - 1;
+      up.onclick = () => { [order[pos - 1], order[pos]] = [order[pos], order[pos - 1]]; sfx('tick'); draw(); };
+      dn.onclick = () => { [order[pos + 1], order[pos]] = [order[pos], order[pos + 1]]; sfx('tick'); draw(); };
+      mv.append(up, dn);
+      row.appendChild(mv);
+      list.appendChild(row);
+    });
+  }
+  draw();
+
+  document.getElementById('orderCheck').onclick = () => {
+    if (solved) { fb.textContent = 'الترتيبُ صحيحٌ بالفعل.'; fb.className = 'fb good'; return; }
+    if (order.every((v, i) => v === i)) {
+      solved = true;
+      hb.classList.remove('show');
+      fb.textContent = 'أحسنتَ! رتّبتَ أحداثَ القصّةِ ترتيبًا منطقيًّا مترابطًا.';
+      fb.className = 'fb good';
+      sfx('ok'); addScore(list);
+    } else {
+      fb.textContent = 'الترتيبُ غيرُ صحيحٍ، انظرْ إلى تغيُّرِ يوسُفَ بعدَ الخُطبةِ وحاولْ مرةً أخرى.';
+      fb.className = 'fb bad';
+      hb.textContent = HINT;
+      hb.classList.add('show');
+      sfx('bad');
+    }
+  };
+  document.getElementById('orderHint').onclick = () => {
+    hb.textContent = HINT;
+    hb.classList.add('show');
+    sfx('tick');
+  };
+  document.getElementById('orderReset').onclick = () => {
+    if (solved) return;
+    order = START.slice(); fb.textContent = ''; hb.classList.remove('show'); draw();
+  };
+})();
+
+/* ---------- كوِّن جملًا ---------- */
+(function renderBuild() {
+  const TASKS = [
+    { hint: 'جُملَةٌ اسمِيَّةٌ خَبَرُها شِبهُ جُملَةٍ', w: ['يوسُفُ','فِي عَمَلِهِ','يَلعَبُ'], a: ['يوسُفُ','فِي عَمَلِهِ'] },
+    { hint: 'جُملَةٌ اسمِيَّةٌ خَبَرُها جُملَةٌ فِعلِيَّةٌ', w: ['لا يَهتَمُّ بِالعِلمِ','ثَمينٌ','يوسُفُ'], a: ['يوسُفُ','لا يَهتَمُّ بِالعِلمِ'] },
+    { hint: 'جُملَةٌ اسمِيَّةٌ خَبَرُها جُملَةٌ اسمِيَّةٌ', w: ['مُتْقَنٌ','عَمَلُهُ','المُتَعَلِّمُ'], a: ['المُتَعَلِّمُ','عَمَلُهُ','مُتْقَنٌ'] }
+  ];
+  const root = document.getElementById('buildList');
+  TOTAL += TASKS.length;
+
+  TASKS.forEach((t) => {
+    const card = document.createElement('div');
+    card.className = 'q';
+    card.innerHTML = `
+      <span class="hintlabel">${t.hint}</span>
+      <div class="line" aria-label="الجملةُ المُكوَّنةُ"></div>
+      <div class="bankrow"></div>
+      <div class="ctrl">
+        <button class="btn">تحقَّقْ</button>
+        <button class="btn alt">إعادةٌ</button>
+      </div>
+      <div class="fb"></div>`;
+    const line = card.querySelector('.line');
+    const bankRow = card.querySelector('.bankrow');
+    const fb = card.querySelector('.fb');
+    const [checkBtn, resetBtn] = card.querySelectorAll('.btn');
+    let picked = [], solved = false;
+    const shownOrder = shuffle(t.w.map((_, i) => i));
+
+    function draw() {
+      line.innerHTML = '';
+      picked.forEach(i => {
+        const b = document.createElement('button');
+        b.className = 'tok'; b.textContent = t.w[i];
+        b.onclick = () => { if (solved) return; picked = picked.filter(x => x !== i); sfx('tick'); draw(); };
+        line.appendChild(b);
+      });
+      bankRow.innerHTML = '';
+      shownOrder.forEach(i => {
+        const b = document.createElement('button');
+        b.className = 'tok'; b.textContent = t.w[i];
+        b.disabled = picked.includes(i) || solved;
+        b.onclick = () => { picked.push(i); sfx('tick'); draw(); };
+        bankRow.appendChild(b);
+      });
+    }
+    checkBtn.onclick = () => {
+      if (solved) return;
+      if (picked.length < t.a.length) { fb.textContent = 'أكمِلِ الجملةَ أولًا.'; fb.className = 'fb bad'; return; }
+      const got = picked.map(i => t.w[i]);
+      if (got.join(' ') === t.a.join(' ')) {
+        solved = true;
+        fb.textContent = 'أحسنتَ، الجملةُ صحيحةٌ تركيبًا ومعنًى.';
+        fb.className = 'fb good';
+        sfx('ok'); addScore(card);
+        draw();
+      } else {
+        fb.textContent = 'التركيبُ غيرُ صحيحٍ، فكّرْ في المبتدأِ ثم الخبرِ.';
+        fb.className = 'fb bad';
+        sfx('bad');
+      }
+    };
+    resetBtn.onclick = () => { if (solved) return; picked = []; fb.textContent = ''; draw(); };
+    draw();
+    root.appendChild(card);
+  });
+  updateScore();
+})();
+
+/* ---------- محتوى أسئلة الاختيار ---------- */
+renderMCQ('e-choose', [
+  { q: 'ما نَوعُ الخَبَرِ في جُملَةِ «يوسُفُ لا يَهتَمُّ بِالعِلمِ»؟', o: ['خَبَرٌ مُفرَدٌ','خَبَرٌ جُملَةٌ فِعلِيَّةٌ','خَبَرٌ شِبهُ جُملَةٍ'], a: 1, e: '«لا يَهتَمُّ بِالعِلمِ» جُملَةٌ فِعلِيَّةٌ وَقَعَت خَبَرًا عَنِ المُبتَدَأِ «يوسُفُ».' },
+  { q: 'أَيُّ جُملَةٍ خَبَرُها شِبهُ جُملَةٍ؟', o: ['الوَقتُ ثَمينٌ','يوسُفُ فِي عَمَلِهِ','الصَّحابَةُ يَستَغِلّونَ أَوقاتَهُمْ'], a: 1, e: '«فِي عَمَلِهِ» جارٌّ وَمَجرورٌ، وَهُوَ شِبهُ جُملَةٍ.' },
+  { q: 'ما نَوعُ الخَبَرِ في جُملَةِ «الوَقتُ ثَمينٌ»؟', o: ['خَبَرٌ مُفرَدٌ','خَبَرٌ جُملَةٌ فِعلِيَّةٌ','خَبَرٌ شِبهُ جُملَةٍ','خَبَرٌ جُملَةٌ اسمِيَّةٌ'], a: 0, e: '«ثَمينٌ» خَبَرٌ مُفرَدٌ لِلمُبتَدَأِ «الوَقتُ».' },
+  { q: 'أَيُّ جُملَةٍ خَبَرُها جُملَةٌ اسمِيَّةٌ؟', o: ['يوسُفُ عَمَلُهُ مُتْقَنٌ','يوسُفُ يَلعَبُ','الوَقتُ طَوِيلٌ'], a: 0, e: '«عَمَلُهُ مُتْقَنٌ» جُملَةٌ اسمِيَّةٌ وَقَعَت خَبَرًا عَنِ «يوسُفُ».' }
+]);
+
+renderMCQ('e-parse', [
+  { q: 'أَعرِبْ «طَوِيلٌ» فِي جُملَةِ «الوَقتُ طَوِيلٌ»:', o: ['مُبتَدَأٌ مَرفُوعٌ وَعَلامَةُ رَفعِهِ الضَّمَّةُ','خَبَرٌ مَرفُوعٌ وَعَلامَةُ رَفعِهِ الضَّمَّةُ الظّاهِرَةُ','خَبَرٌ مَنصُوبٌ وَعَلامَةُ نَصبِهِ الفَتحَةُ'], a: 1, e: '«طَوِيلٌ» خَبَرٌ مَرفُوعٌ لِلمُبتَدَأِ «الوَقتُ»، وَعَلامَةُ رَفعِهِ الضَّمَّةُ الظّاهِرَةُ.' },
+  { q: 'أَعرِبْ «بِالجِدِّيَّةِ وَالصَّبرِ» فِي جُملَةِ «النَّجاحُ بِالجِدِّيَّةِ وَالصَّبرِ»:', o: ['جارٌّ وَمَجرورٌ فِي مَحَلِّ رَفعٍ خَبَرٌ','مَفعولٌ بِهِ مَنصوبٌ','فاعِلٌ مَرفوعٌ'], a: 0, e: 'الجارُّ وَالمَجرورُ فِي مَحَلِّ رَفعِ خَبَرٍ، وَ«الصَّبرِ» مَعطوفٌ عَلَى «الجِدِّيَّةِ».' },
+  { q: 'أَعرِبْ «عَمَلُ» فِي جُملَةِ «المُتَعَلِّمُ عَمَلُهُ مُتْقَنٌ»:', o: ['مُبتَدَأٌ مَرفوعٌ وَعَلامَةُ رَفعِهِ الضَّمَّةُ الظّاهِرَةُ','خَبَرٌ مَرفوعٌ وَعَلامَةُ رَفعِهِ الضَّمَّةُ','اسمُ إِنَّ مَنصوبٌ'], a: 0, e: '«عَمَلُ» مُبتَدَأٌ مَرفوعٌ، وَ«الهاءُ» ضَميرٌ مُتَّصِلٌ فِي مَحَلِّ جَرٍّ مُضافٌ إِلَيهِ.' }
+]);
+
+renderMCQ('e-correct', [
+  { q: 'صحِّحِ الخطأَ في «الوقتُ <b>ثمينةٌ</b>»:', o: ['ثمينٌ','ثمينًا','ثمينةً'], a: 0, e: '«الوقتُ» مذكّرٌ، فيُوافقُهُ الخبرُ المفردُ المذكّرُ «ثمينٌ».' },
+  { q: 'صحِّحِ الخطأَ في «العلمُ <b>نافعةٌ</b>»:', o: ['نافعٌ','نافعًا','نافعاتٌ'], a: 0, e: '«العلمُ» مذكّرٌ، فالخبرُ «نافعٌ» مذكّرٌ مرفوعٌ.' },
+  { q: 'صحِّحِ الخطأَ في «المُجتهدُ يَنجحُ <b>بالجِدِّيَّةَ</b>»:', o: ['بالجِدِّيَّةِ','بالجِدِّيَّةُ','بالجِدِّيَّةً'], a: 0, e: 'الاسمُ بعدَ حرفِ الجرِّ «الباءِ» يكونُ مجرورًا بالكسرةِ.' },
+  { q: 'صحِّحِ الخطأَ في «العملُ يبني <b>الأوطانُ</b>»:', o: ['الأوطانَ','الأوطانِ','الأوطانًا'], a: 0, e: '«الأوطانَ» مفعولٌ بهِ منصوبٌ بالفتحةِ.' }
+]);
+
+renderMCQ('e-read', [
+  { q: 'ما الذي كانَ يَفعَلُهُ يوسُفُ طَوالَ الوَقتِ؟', o: ['يَلعَبُ','يَقرَأُ كِتابًا','يَحفَظُ القُرآنَ'], a: 0, e: 'كانَ يوسُفُ يَلعَبُ طَوالَ الوَقتِ، وَلا يَهتَمُّ بِالعِلمِ.' },
+  { q: 'أَينَ سَمِعَ يوسُفُ الخُطبَةَ؟', o: ['في المَسجِدِ','في المَدرَسَةِ','في السّوقِ'], a: 0, e: 'سَمِعَ يوسُفُ خُطبَةً في المَسجِدِ عَنْ أَهَمِّيَّةِ الوَقتِ.' },
+  { q: 'كَيفَ كانَ الصَّحابَةُ يَتَعامَلونَ مَعَ الوَقتِ؟', o: ['يَستَغِلّونَهُ وَيَعرِفونَ قيمَتَهُ','يُضَيِّعونَهُ في اللَّعِبِ','يَنامونَ كَثيرًا'], a: 0, e: 'كانَ الصَّحابَةُ يَستَغِلّونَ أَوقاتَهُمْ، وَيَعرِفونَ قيمَةَ كُلِّ دَقيقَةٍ.' },
+  { q: 'ماذا حَفِظَ يوسُفُ بَعدَ أَنْ تَغَيَّرَتِ اهتِماماتُهُ؟', o: ['القُرآنَ الكَريمَ','الشِّعرَ القَديمَ','قَواعِدَ الحِسابِ'], a: 0, e: 'بَعدَ أَنْ تَغَيَّرَتِ اهتِماماتُهُ حَفِظَ القُرآنَ الكَريمَ.' },
+  { q: 'ماذا أَصبَحَ يوسُفُ في نِهايَةِ القِصَّةِ؟', o: ['شابٌّ ناجِحٌ في عَمَلِهِ','لاعِبُ كُرَةٍ مَشهورٌ','تاجِرٌ كَبيرٌ'], a: 0, e: 'بَعدَ سَنَواتٍ أَصبَحَ شابًّا ناجِحًا في عَمَلِهِ.' }
+]);
+
+renderMCQ('e-vocab', [
+  { q: 'مَعنَى كَلِمَةِ «مُتَقَنٌ»:', o: ['مُحكَمٌ جَيِّدُ الصُّنعِ','مُتَعَجِّلٌ','كَثِيرُ الكَلامِ'], a: 0, e: 'المُتَقَنُ هُوَ الشَّيءُ الَّذِي أُحكِمَ صُنعُهُ وَأُحسِنَ عَمَلُهُ.' },
+  { q: 'مَعنَى «يَستَغِلّونَ» في الخُطبَةِ:', o: ['يَستَفيدونَ مِنهُ أَحسَنَ اِستِفادَةٍ','يَنامونَ كَثيرًا','يَتَأَخَّرونَ عَنِ العَمَلِ'], a: 0, e: 'اِستَغَلَّ الوَقتَ: أَحسَنَ الاِنتِفاعَ بِهِ.' },
+  { q: 'ما ضِدُّ كَلِمَةِ «قَصيرٌ»؟', o: ['طَوِيلٌ','صَغِيرٌ','جَمِيلٌ'], a: 0, e: '«طَوِيلٌ» ضِدُّ «قَصيرٌ».' }
+]);
+
+renderMCQ('e-skills', [
+  { q: 'اختر الكلمةَ المكتوبةَ إملائيًّا بشكلٍ صحيحٍ:', o: ['مَبادِءُ','مَبادِئُ','مَبادِيُ'], a: 1, e: 'تُكتبُ الهمزةُ على الياءِ لأنَّ ما قبلَها مكسورٌ: «مَبادِئُ».' },
+  { q: 'اختر الكلمةَ المكتوبةَ إملائيًّا بشكلٍ صحيحٍ:', o: ['الانسانُ','الإنسانُ','الأنسانُ'], a: 1, e: 'تُكتبُ الهمزةُ في أوّلِ الكلمةِ تحتَ الألفِ لأنّ حركتَها الكسرةُ: «إنسانٌ».' }
+]);
+
+renderMCQ('e-apply', [
+  { q: 'ما نوعُ الخبرِ في «الحديقةُ جميلةٌ»؟', o: ['خبرٌ مفردٌ','خبرٌ جملةٌ فعليّةٌ','خبرٌ جملةٌ اسميّةٌ','خبرٌ شبهُ جملةٍ'], a: 0, e: '«جميلةٌ» خبرٌ مفردٌ.' },
+  { q: 'ما نوعُ الخبرِ في «المدرسةُ تفتحُ أبوابَها صباحًا»؟', o: ['خبرٌ مفردٌ','خبرٌ جملةٌ فعليّةٌ','خبرٌ جملةٌ اسميّةٌ','خبرٌ شبهُ جملةٍ'], a: 1, e: '«تفتحُ أبوابَها صباحًا» جملةٌ فعليّةٌ.' },
+  { q: 'ما نوعُ الخبرِ في «الطالبُ في الصفِّ»؟', o: ['خبرٌ مفردٌ','خبرٌ جملةٌ فعليّةٌ','خبرٌ جملةٌ اسميّةٌ','خبرٌ شبهُ جملةٍ'], a: 3, e: '«في الصفِّ» جارٌّ ومجرورٌ، وهو شبهُ جملةٍ.' },
+  { q: 'ما نوعُ الخبرِ في «القمرُ أمامَ البيتِ»؟', o: ['خبرٌ مفردٌ','خبرٌ جملةٌ فعليّةٌ','خبرٌ جملةٌ اسميّةٌ','خبرٌ شبهُ جملةٍ'], a: 3, e: '«أمامَ البيتِ» ظرفُ مكانٍ، وهو في موضعِ شبهِ الجملةِ.' },
+  { q: 'ما نوعُ الخبرِ في «الطالبُ أخلاقُهُ عاليةٌ»؟', o: ['خبرٌ مفردٌ','خبرٌ جملةٌ فعليّةٌ','خبرٌ جملةٌ اسميّةٌ','خبرٌ شبهُ جملةٍ'], a: 2, e: '«أخلاقُهُ عاليةٌ» جملةٌ اسميّةٌ من مبتدأٍ وخبرٍ.' }
+]);
+
+/* ---------- ظهور الأقسام تدريجيًّا ---------- */
+const cards = document.querySelectorAll('.card');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.08 });
+  cards.forEach(c => io.observe(c));
+} else {
+  cards.forEach(c => c.classList.add('in'));
+}
+setTimeout(() => cards.forEach(c => c.classList.add('in')), 2500);
+
+document.getElementById('restartBtn').onclick = () => location.reload();
+updateScore();
+</script>
+</body>
+</html>
